@@ -1,0 +1,18 @@
+{
+  "domain": "kkt_kolbe_hekr",
+  "name": "KKT Kolbe Hekr",
+  "categories": [
+    "climate.fans_ventilation",
+    "appliances_cleaning.cooking"
+  ],
+  "codeowners": [
+    "@cooki371"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/cooki371/ha-kkt-kolbe-hekr",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/cooki371/ha-kkt-kolbe-hekr/issues",
+  "requirements": [],
+  "version": "0.1.0b1"
+}

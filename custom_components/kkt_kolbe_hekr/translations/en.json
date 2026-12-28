@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect the hood",
+        "data": {
+          "host": "IP address",
+          "device_id": "Device ID",
+          "ctrl_key": "Control key"
+        },
+        "data_description": {
+          "host": "Give the hood a fixed address in your router.",
+          "device_id": "The devTid of the hood. It starts with ESP_.",
+          "ctrl_key": "The ctrlKey that belongs to the device ID. Treat it like a password."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "data": {
+          "host": "IP address",
+          "ctrl_key": "Control key"
+        },
+        "data_description": {
+          "host": "Give the hood a fixed address in your router.",
+          "ctrl_key": "The ctrlKey that belongs to the device ID. Treat it like a password."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Enter a new key",
+        "description": "The hood rejected the stored control key.",
+        "data": {
+          "ctrl_key": "Control key"
+        },
+        "data_description": {
+          "ctrl_key": "The ctrlKey that belongs to the device ID. Treat it like a password."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The hood does not answer. Check the IP address.",
+      "invalid_auth": "The hood rejected the device ID or the control key."
+    },
+    "abort": {
+      "already_configured": "This hood is already set up.",
+      "reconfigure_successful": "The connection was changed.",
+      "reauth_successful": "The new key was saved."
+    }
+  },
+  "entity": {
+    "fan": {
+      "fan": {
+        "name": "Fan"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Light"
+      },
+      "ambient_light": {
+        "name": "Ambient light"
+      },
+      "fan_as_light": {
+        "name": "Fan as light"
+      }
+    },
+    "binary_sensor": {
+      "filter_warning": {
+        "name": "Clean filter"
+      }
+    },
+    "button": {
+      "filter_reset": {
+        "name": "Reset filter warning"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "The hood does not answer."
+    },
+    "invalid_auth": {
+      "message": "The hood rejected the control key."
+    },
+    "command_failed": {
+      "message": "The hood did not carry out the command."
+    }
+  }
+}

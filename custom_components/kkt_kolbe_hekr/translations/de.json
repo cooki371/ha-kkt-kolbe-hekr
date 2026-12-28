@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dunstabzugshaube verbinden",
+        "data": {
+          "host": "IP-Adresse",
+          "device_id": "Geräte-ID",
+          "ctrl_key": "Steuerschlüssel (ctrlKey)"
+        },
+        "data_description": {
+          "host": "Vergib der Haube im Router eine feste Adresse.",
+          "device_id": "Die devTid der Haube. Sie beginnt mit ESP_.",
+          "ctrl_key": "Der ctrlKey zur Geräte-ID. Behandle ihn wie ein Passwort."
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "host": "IP-Adresse",
+          "ctrl_key": "Steuerschlüssel (ctrlKey)"
+        },
+        "data_description": {
+          "host": "Vergib der Haube im Router eine feste Adresse.",
+          "ctrl_key": "Der ctrlKey zur Geräte-ID. Behandle ihn wie ein Passwort."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuen Schlüssel eingeben",
+        "description": "Die Haube hat den gespeicherten Schlüssel abgelehnt.",
+        "data": {
+          "ctrl_key": "Steuerschlüssel (ctrlKey)"
+        },
+        "data_description": {
+          "ctrl_key": "Der ctrlKey zur Geräte-ID. Behandle ihn wie ein Passwort."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die Haube antwortet nicht. Prüfe die IP-Adresse.",
+      "invalid_auth": "Die Haube hat die Geräte-ID oder den Schlüssel abgelehnt."
+    },
+    "abort": {
+      "already_configured": "Diese Haube ist schon eingerichtet.",
+      "reconfigure_successful": "Die Verbindung wurde geändert.",
+      "reauth_successful": "Der neue Schlüssel wurde gespeichert."
+    }
+  },
+  "entity": {
+    "fan": {
+      "fan": {
+        "name": "Lüfter"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Licht"
+      },
+      "ambient_light": {
+        "name": "Ambientelicht"
+      },
+      "fan_as_light": {
+        "name": "Lüfter als Licht"
+      }
+    },
+    "binary_sensor": {
+      "filter_warning": {
+        "name": "Filter reinigen"
+      }
+    },
+    "button": {
+      "filter_reset": {
+        "name": "Filterwarnung zurücksetzen"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Die Haube antwortet nicht."
+    },
+    "invalid_auth": {
+      "message": "Die Haube hat den Schlüssel abgelehnt."
+    },
+    "command_failed": {
+      "message": "Die Haube hat den Befehl nicht ausgeführt."
+    }
+  }
+}
