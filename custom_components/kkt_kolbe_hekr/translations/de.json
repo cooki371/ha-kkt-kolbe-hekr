@@ -5,13 +5,11 @@
         "title": "Dunstabzugshaube verbinden",
         "data": {
           "host": "IP-Adresse",
-          "device_id": "Geräte-ID",
-          "ctrl_key": "Steuerschlüssel (ctrlKey)"
+          "access_data": "Zugangsdaten aus der Wisen-App"
         },
         "data_description": {
           "host": "Vergib der Haube im Router eine feste Adresse.",
-          "device_id": "Die devTid der Haube. Sie beginnt mit ESP_.",
-          "ctrl_key": "Der ctrlKey zur Geräte-ID. Behandle ihn wie ein Passwort."
+          "access_data": "Füge den ganzen Text aus der Wisen-App ein. Oder gib die Geräte-ID (devTid, beginnt mit ESP_) und in der Zeile darunter den Steuerschlüssel (ctrlKey) ein. Behandle den Text wie ein Passwort."
         }
       },
       "reconfigure": {
@@ -38,7 +36,8 @@
     },
     "error": {
       "cannot_connect": "Die Haube antwortet nicht. Prüfe die IP-Adresse.",
-      "invalid_auth": "Die Haube hat die Geräte-ID oder den Schlüssel abgelehnt."
+      "invalid_auth": "Die Haube hat die Geräte-ID oder den Schlüssel abgelehnt.",
+      "invalid_access_data": "Im Text fehlt die Geräte-ID (beginnt mit ESP_) oder der Schlüssel in der Zeile darunter."
     },
     "abort": {
       "already_configured": "Diese Haube ist schon eingerichtet.",

@@ -36,6 +36,7 @@ Do not reset the hood and do not delete it from the Wisen app, you may not be ab
 1. In Home Assistant open **Settings > Marketplace**, choose **Add from link** and enter the address of this repository.
 2. Install **KKT Kolbe Hekr**. If Home Assistant asks for a restart, restart it.
 3. Open **Settings > Devices & services > Add integration** and search for **KKT Kolbe Hekr**.
+4. Enter the IP address and paste the whole text with the access data from the Wisen app. The integration picks the device ID and the control key out of it. You can also type the two yourself, the device ID on the first line and the control key on the second.
 
 ## Colours
 

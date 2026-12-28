@@ -15,21 +15,31 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from .const import CONF_CTRL_KEY, CONF_DEVICE_ID, DOMAIN
+from .const import CONF_ACCESS_DATA, CONF_CTRL_KEY, CONF_DEVICE_ID, DOMAIN
 from .hekr import HekrAuthError, HekrError, HekrHood
 
 KEY_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 USER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): str,
-        vol.Required(CONF_DEVICE_ID): str,
-        vol.Required(CONF_CTRL_KEY): KEY_SELECTOR,
+        vol.Required(CONF_ACCESS_DATA): TextSelector(
+            TextSelectorConfig(multiline=True)
+        ),
     }
 )
 RECONFIGURE_SCHEMA = vol.Schema(
     {vol.Required(CONF_HOST): str, vol.Required(CONF_CTRL_KEY): KEY_SELECTOR}
 )
 REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_CTRL_KEY): KEY_SELECTOR})
+
+
+def _parse_access_data(text: str) -> dict[str, str] | None:
+    """Find the device ID and the key after it in the text from the Wisen app."""
+    words = text.split()
+    for device_id, ctrl_key in zip(words, words[1:], strict=False):
+        if device_id.startswith("ESP_"):
+            return {CONF_DEVICE_ID: device_id, CONF_CTRL_KEY: ctrl_key}
+    return None
 
 
 async def _async_check(data: Mapping[str, Any]) -> dict[str, str]:
@@ -57,12 +67,16 @@ class HoodConfigFlow(ConfigFlow, domain=DOMAIN):
         """Ask for the address and the access data."""
         errors: dict[str, str] = {}
         if user_input is not None:
-            user_input = {key: value.strip() for key, value in user_input.items()}
-            await self.async_set_unique_id(user_input[CONF_DEVICE_ID])
-            self._abort_if_unique_id_configured()
-            errors = await _async_check(user_input)
-            if not errors:
-                return self.async_create_entry(title="KKT Kolbe", data=user_input)
+            access = _parse_access_data(user_input[CONF_ACCESS_DATA])
+            if access is None:
+                errors = {CONF_ACCESS_DATA: "invalid_access_data"}
+            else:
+                data = {CONF_HOST: user_input[CONF_HOST].strip(), **access}
+                await self.async_set_unique_id(data[CONF_DEVICE_ID])
+                self._abort_if_unique_id_configured()
+                errors = await _async_check(data)
+                if not errors:
+                    return self.async_create_entry(title="KKT Kolbe", data=data)
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input),

@@ -5,13 +5,11 @@
         "title": "Connect the hood",
         "data": {
           "host": "IP address",
-          "device_id": "Device ID",
-          "ctrl_key": "Control key"
+          "access_data": "Access data from the Wisen app"
         },
         "data_description": {
           "host": "Give the hood a fixed address in your router.",
-          "device_id": "The devTid of the hood. It starts with ESP_.",
-          "ctrl_key": "The ctrlKey that belongs to the device ID. Treat it like a password."
+          "access_data": "Paste the whole text from the Wisen app. Or enter the device ID (devTid, starts with ESP_) and the control key (ctrlKey) on the line below. Treat the text like a password."
         }
       },
       "reconfigure": {
@@ -38,7 +36,8 @@
     },
     "error": {
       "cannot_connect": "The hood does not answer. Check the IP address.",
-      "invalid_auth": "The hood rejected the device ID or the control key."
+      "invalid_auth": "The hood rejected the device ID or the control key.",
+      "invalid_access_data": "The text does not contain a device ID (starts with ESP_) with the control key on the line below."
     },
     "abort": {
       "already_configured": "This hood is already set up.",

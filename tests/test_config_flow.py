@@ -7,29 +7,46 @@ from homeassistant.data_entry_flow import FlowResultType
 
 from .conftest import DATA
 
+TEXT = """ESP_TEST
+secret
+DCInfoBean{dc='null', fromDC='fra', area='', domain='hekr.me'}"""
+USER_INPUT = {"host": " 127.0.0.1 ", "access_data": TEXT}
+
 
 async def test_user(hass, hood) -> None:
     """Wrong key, offline, then success; the same hood only once."""
     flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert flow["type"] is FlowResultType.FORM
     result = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {**DATA, "ctrl_key": "wrong"}
+        flow["flow_id"], {**USER_INPUT, "access_data": "ESP_TEST\nwrong"}
     )
     assert result["errors"] == {"base": "invalid_auth"}
     hood.online = False
-    result = await hass.config_entries.flow.async_configure(flow["flow_id"], DATA)
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], USER_INPUT)
     assert result["errors"] == {"base": "cannot_connect"}
     hood.online = True
-    result = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {**DATA, "ctrl_key": " secret "}
-    )
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], USER_INPUT)
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == DATA
     await hass.async_block_till_done()
 
     flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
-    result = await hass.config_entries.flow.async_configure(flow["flow_id"], DATA)
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], USER_INPUT)
     assert result["reason"] == "already_configured"
+
+
+@pytest.mark.parametrize("text", ["", "ESP_TEST", "secret", "secret\nESP_TEST"])
+async def test_incomplete_text(hass, hood, text) -> None:
+    """A text without ID and key is refused, then the whole text works."""
+    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {**USER_INPUT, "access_data": text}
+    )
+    assert result["errors"] == {"access_data": "invalid_access_data"}
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], USER_INPUT)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == DATA
+    await hass.async_block_till_done()
 
 
 @pytest.mark.parametrize(
