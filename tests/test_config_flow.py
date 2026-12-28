@@ -7,48 +7,74 @@ from homeassistant.data_entry_flow import FlowResultType
 
 from .conftest import DATA
 
+WISEN = "ESP_TEST\n{}\nDCInfoBean{{dc='null', fromDC='fra', domain='hekr.me'}}"
+
+
+def form(key: str = "secret") -> dict[str, str]:
+    """Return the form with the text of the Wisen app."""
+    return {"host": " 127.0.0.1 ", "access_data": WISEN.format(key)}
+
 
 async def test_user(hass, hood) -> None:
     """Wrong key, offline, then success; the same hood only once."""
     flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert flow["type"] is FlowResultType.FORM
     result = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {**DATA, "ctrl_key": "wrong"}
+        flow["flow_id"], form("wrong")
     )
     assert result["errors"] == {"base": "invalid_auth"}
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {**form(), "access_data": "secret"}
+    )
+    assert result["errors"] == {"access_data": "invalid_access_data"}
     hood.online = False
-    result = await hass.config_entries.flow.async_configure(flow["flow_id"], DATA)
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], form())
     assert result["errors"] == {"base": "cannot_connect"}
     hood.online = True
     result = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {**DATA, "ctrl_key": " secret "}
+        flow["flow_id"], {**form(), "access_data": " ESP_TEST  secret "}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == DATA
     await hass.async_block_till_done()
 
     flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
-    result = await hass.config_entries.flow.async_configure(flow["flow_id"], DATA)
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], form())
     assert result["reason"] == "already_configured"
 
 
-@pytest.mark.parametrize(
-    ("start", "data"),
-    [("start_reconfigure_flow", DATA), ("start_reauth_flow", DATA)],
-)
-async def test_update(hass, hood, entry, start, data) -> None:
+@pytest.mark.parametrize("start", ["start_reconfigure_flow", "start_reauth_flow"])
+async def test_update(hass, hood, entry, start) -> None:
     """Change the key later."""
     flow = await getattr(entry, start)(hass)
     fields = {str(key) for key in flow["data_schema"].schema}
-    good = {key: value for key, value in data.items() if key in fields}
-    result = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {**good, "ctrl_key": "wrong"}
-    )
-    assert result["errors"] == {"base": "invalid_auth"}
-    result = await hass.config_entries.flow.async_configure(flow["flow_id"], good)
-    assert result["reason"].endswith("_successful")
+
+    async def send(text: str):
+        data = {**form(), "access_data": text}
+        return await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {key: data[key] for key in data if key in fields}
+        )
+
+    for text, errors in (
+        (WISEN.format("wrong"), {"base": "invalid_auth"}),
+        ("secret", {"access_data": "invalid_access_data"}),
+        ("ESP_OTHER secret", {"access_data": "wrong_device"}),
+    ):
+        assert (await send(text))["errors"] == errors
+    assert (await send(WISEN.format("secret")))["reason"].endswith("_successful")
     await hass.async_block_till_done()
     assert entry.data == DATA
+
+
+async def test_reconfigure_address_only(hass, hood, entry) -> None:
+    """Keep the stored key when only the address changes."""
+    flow = await entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {"host": "localhost"}
+    )
+    assert result["reason"] == "reconfigure_successful"
+    await hass.async_block_till_done()
+    assert entry.data == {**DATA, "host": "localhost"}
 
 
 async def test_rejected_key_starts_reauth(hass, hood, entry) -> None:

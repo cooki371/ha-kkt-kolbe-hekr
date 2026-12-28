@@ -3,33 +3,50 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+import re
 from typing import Any
 
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST
-from homeassistant.helpers.selector import (
-    TextSelector,
-    TextSelectorConfig,
-    TextSelectorType,
-)
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig
 
 from .const import CONF_CTRL_KEY, CONF_DEVICE_ID, DOMAIN
 from .hekr import HekrAuthError, HekrError, HekrHood
 
-KEY_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+CONF_ACCESS_DATA = "access_data"
+
+TEXT_SELECTOR = TextSelector(TextSelectorConfig(multiline=True))
 USER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): str,
-        vol.Required(CONF_DEVICE_ID): str,
-        vol.Required(CONF_CTRL_KEY): KEY_SELECTOR,
+        vol.Required(CONF_ACCESS_DATA): TEXT_SELECTOR,
     }
 )
 RECONFIGURE_SCHEMA = vol.Schema(
-    {vol.Required(CONF_HOST): str, vol.Required(CONF_CTRL_KEY): KEY_SELECTOR}
+    {
+        vol.Required(CONF_HOST): str,
+        vol.Optional(CONF_ACCESS_DATA): TEXT_SELECTOR,
+    }
 )
-REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_CTRL_KEY): KEY_SELECTOR})
+REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_ACCESS_DATA): TEXT_SELECTOR})
+
+
+def _parse(user_input: Mapping[str, str]) -> dict[str, str] | None:
+    """Return the entry data of a form, None if the pasted text is not usable.
+
+    The Wisen app copies the device ID, the control key and server details as
+    one text. Only the first two are needed.
+    """
+    data = {}
+    if CONF_HOST in user_input:
+        data[CONF_HOST] = user_input[CONF_HOST].strip()
+    if text := user_input.get(CONF_ACCESS_DATA, "").strip():
+        if not (match := re.search(r"\b(ESP_\w+)\s+(\w+)", text)):
+            return None
+        data[CONF_DEVICE_ID], data[CONF_CTRL_KEY] = match.groups()
+    return data
 
 
 async def _async_check(data: Mapping[str, Any]) -> dict[str, str]:
@@ -57,12 +74,14 @@ class HoodConfigFlow(ConfigFlow, domain=DOMAIN):
         """Ask for the address and the access data."""
         errors: dict[str, str] = {}
         if user_input is not None:
-            user_input = {key: value.strip() for key, value in user_input.items()}
-            await self.async_set_unique_id(user_input[CONF_DEVICE_ID])
-            self._abort_if_unique_id_configured()
-            errors = await _async_check(user_input)
-            if not errors:
-                return self.async_create_entry(title="KKT Kolbe", data=user_input)
+            if data := _parse(user_input):
+                await self.async_set_unique_id(data[CONF_DEVICE_ID])
+                self._abort_if_unique_id_configured()
+                errors = await _async_check(data)
+                if not errors:
+                    return self.async_create_entry(title="KKT Kolbe", data=data)
+            else:
+                errors[CONF_ACCESS_DATA] = "invalid_access_data"
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input),
@@ -102,12 +121,15 @@ class HoodConfigFlow(ConfigFlow, domain=DOMAIN):
         entry = get_entry()
         errors: dict[str, str] = {}
         if user_input is not None:
-            user_input = {key: value.strip() for key, value in user_input.items()}
-            errors = await _async_check({**entry.data, **user_input})
-            if not errors:
-                return self.async_update_reload_and_abort(
-                    entry, data_updates=user_input
-                )
+            data = _parse(user_input)
+            if data is None:
+                errors[CONF_ACCESS_DATA] = "invalid_access_data"
+            elif data.get(CONF_DEVICE_ID, entry.unique_id) != entry.unique_id:
+                errors[CONF_ACCESS_DATA] = "wrong_device"
+            else:
+                errors = await _async_check({**entry.data, **data})
+                if not errors:
+                    return self.async_update_reload_and_abort(entry, data_updates=data)
         suggested = user_input or {CONF_HOST: entry.data[CONF_HOST]}
         return self.async_show_form(
             step_id=step_id,

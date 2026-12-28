@@ -3,42 +3,44 @@
     "step": {
       "user": {
         "title": "Dunstabzugshaube verbinden",
+        "description": "Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Kopiere den Text, der dann erscheint.",
         "data": {
           "host": "IP-Adresse",
-          "device_id": "Geräte-ID",
-          "ctrl_key": "Steuerschlüssel (ctrlKey)"
+          "access_data": "Geräte-ID und Steuerschlüssel"
         },
         "data_description": {
           "host": "Vergib der Haube im Router eine feste Adresse.",
-          "device_id": "Die devTid der Haube. Sie beginnt mit ESP_.",
-          "ctrl_key": "Der ctrlKey zur Geräte-ID. Behandle ihn wie ein Passwort."
+          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Oder gib die Geräte-ID (beginnt mit ESP_) und den Steuerschlüssel (ctrlKey) untereinander ein. Behandle den Schlüssel wie ein Passwort."
         }
       },
       "reconfigure": {
         "title": "Verbindung ändern",
+        "description": "Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Kopiere den Text, der dann erscheint.",
         "data": {
           "host": "IP-Adresse",
-          "ctrl_key": "Steuerschlüssel (ctrlKey)"
+          "access_data": "Geräte-ID und Steuerschlüssel"
         },
         "data_description": {
           "host": "Vergib der Haube im Router eine feste Adresse.",
-          "ctrl_key": "Der ctrlKey zur Geräte-ID. Behandle ihn wie ein Passwort."
+          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Oder gib die Geräte-ID (beginnt mit ESP_) und den Steuerschlüssel (ctrlKey) untereinander ein. Behandle den Schlüssel wie ein Passwort. Leer lassen, um den gespeicherten Schlüssel zu behalten."
         }
       },
       "reauth_confirm": {
         "title": "Neuen Schlüssel eingeben",
-        "description": "Die Haube hat den gespeicherten Schlüssel abgelehnt.",
+        "description": "Die Haube hat den gespeicherten Schlüssel abgelehnt. Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Kopiere den Text, der dann erscheint.",
         "data": {
-          "ctrl_key": "Steuerschlüssel (ctrlKey)"
+          "access_data": "Geräte-ID und Steuerschlüssel"
         },
         "data_description": {
-          "ctrl_key": "Der ctrlKey zur Geräte-ID. Behandle ihn wie ein Passwort."
+          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Oder gib die Geräte-ID (beginnt mit ESP_) und den Steuerschlüssel (ctrlKey) untereinander ein. Behandle den Schlüssel wie ein Passwort."
         }
       }
     },
     "error": {
       "cannot_connect": "Die Haube antwortet nicht. Prüfe die IP-Adresse.",
-      "invalid_auth": "Die Haube hat die Geräte-ID oder den Schlüssel abgelehnt."
+      "invalid_auth": "Die Haube hat die Geräte-ID oder den Schlüssel abgelehnt.",
+      "invalid_access_data": "Keine Geräte-ID mit Steuerschlüssel gefunden. Die Geräte-ID beginnt mit ESP_, danach folgt der Schlüssel.",
+      "wrong_device": "Diese Daten gehören zu einer anderen Haube. Füge sie als neues Gerät hinzu."
     },
     "abort": {
       "already_configured": "Diese Haube ist schon eingerichtet.",

@@ -27,7 +27,25 @@ Changes made at the hood itself arrive within a few seconds.
 - A fixed IP address for the hood (set it in your router)
 - The **device ID** (`devTid`, starts with `ESP_`) and the **control key** (`ctrlKey`) of the hood
 
-The integration cannot read the device ID and the control key from the hood or from your Wisen account. Treat the control key like a password and never post it in an issue.
+### Get the device ID and the control key
+
+You need the Wisen app on **Android**, with the hood already paired. According to [other users](https://github.com/alryaz/hass-hekr-component#fetching-device_id-and-control_key-for-local-setup) the iPhone app no longer shows these details.
+
+1. Open the Wisen app and open the menu on the left.
+2. Choose **Management** and select your hood.
+3. Tap the picture of the device at the top **five times**. A text appears that looks like this:
+
+   ```text
+   ESP_2M_AABBCCDDEEFF
+   0123456789abcdef0123456789abcdef
+   DCInfoBean{dc='null', fromDC='fra', ...}
+   ```
+
+4. Copy the whole text and paste it during the setup in Home Assistant. The integration picks out the device ID (first line) and the control key (second line) and ignores the rest.
+
+Can't copy the text? Type the first two lines by hand.
+
+Treat the control key like a password: anyone in your network who has it can control the hood. Never post it in an issue.
 
 Do not reset the hood and do not delete it from the Wisen app, you may not be able to pair it again.
 
@@ -36,6 +54,7 @@ Do not reset the hood and do not delete it from the Wisen app, you may not be ab
 1. In Home Assistant open **Settings > Marketplace**, choose **Add from link** and enter the address of this repository.
 2. Install **KKT Kolbe Hekr**. If Home Assistant asks for a restart, restart it.
 3. Open **Settings > Devices & services > Add integration** and search for **KKT Kolbe Hekr**.
+4. Enter the IP address of the hood and paste the text from the Wisen app.
 
 ## Colours
 
