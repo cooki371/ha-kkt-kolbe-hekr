@@ -33,7 +33,8 @@ You need the Wisen app on **Android**, with the hood already paired. According t
 
 1. Open the Wisen app and open the menu on the left.
 2. Choose **Management** and select your hood.
-3. Tap the picture of the device at the top **five times**. A text appears that looks like this:
+3. Tap the picture of the device at the top **five times**. A message pops up.
+4. Tap the message before it disappears. The app confirms that it copied the text, which looks like this:
 
    ```text
    ESP_2M_AABBCCDDEEFF
@@ -41,9 +42,9 @@ You need the Wisen app on **Android**, with the hood already paired. According t
    DCInfoBean{dc='null', fromDC='fra', ...}
    ```
 
-4. Copy the whole text and paste it during the setup in Home Assistant. The integration picks out the device ID (first line) and the control key (second line) and ignores the rest.
+5. Paste the whole text during the setup in Home Assistant. The integration picks out the device ID (first line) and the control key (second line) and ignores the rest.
 
-Can't copy the text? Type the first two lines by hand.
+If copying does not work, type the first two lines by hand.
 
 Treat the control key like a password: anyone in your network who has it can control the hood. Never post it in an issue.
 

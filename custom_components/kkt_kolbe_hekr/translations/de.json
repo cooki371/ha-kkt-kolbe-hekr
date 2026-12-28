@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Dunstabzugshaube verbinden",
-        "description": "Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Kopiere den Text, der dann erscheint.",
+        "description": "Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Tippe dann auf die Meldung, die erscheint, damit wird der Text kopiert.",
         "data": {
           "host": "IP-Adresse",
           "access_data": "Geräte-ID und Steuerschlüssel"
@@ -15,7 +15,7 @@
       },
       "reconfigure": {
         "title": "Verbindung ändern",
-        "description": "Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Kopiere den Text, der dann erscheint.",
+        "description": "Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Tippe dann auf die Meldung, die erscheint, damit wird der Text kopiert.",
         "data": {
           "host": "IP-Adresse",
           "access_data": "Geräte-ID und Steuerschlüssel"
@@ -27,7 +27,7 @@
       },
       "reauth_confirm": {
         "title": "Neuen Schlüssel eingeben",
-        "description": "Die Haube hat den gespeicherten Schlüssel abgelehnt. Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Kopiere den Text, der dann erscheint.",
+        "description": "Die Haube hat den gespeicherten Schlüssel abgelehnt. Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Tippe dann auf die Meldung, die erscheint, damit wird der Text kopiert.",
         "data": {
           "access_data": "Geräte-ID und Steuerschlüssel"
         },
