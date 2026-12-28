@@ -6,11 +6,15 @@
         "description": "You find the device ID and the control key in the Wisen app for Android: open the menu on the left, choose Management, select your hood and tap the picture of the device at the top five times. Then tap the message that pops up, this copies the text.",
         "data": {
           "host": "IP address",
-          "access_data": "Device ID and control key"
+          "access_data": "Text from the Wisen app",
+          "device_id": "Device ID",
+          "ctrl_key": "Control key"
         },
         "data_description": {
           "host": "Give the hood a fixed address in your router.",
-          "access_data": "Paste the whole text that the Wisen app copies. Or enter the device ID (starts with ESP_) and the control key, one per line. Treat the key like a password."
+          "access_data": "Paste the whole text that the app copies. You can leave the fields below empty then.",
+          "device_id": "Only without the text above. Starts with ESP_.",
+          "ctrl_key": "Only without the text above. Treat it like a password."
         }
       },
       "reconfigure": {
@@ -18,29 +22,34 @@
         "description": "You find the device ID and the control key in the Wisen app for Android: open the menu on the left, choose Management, select your hood and tap the picture of the device at the top five times. Then tap the message that pops up, this copies the text.",
         "data": {
           "host": "IP address",
-          "access_data": "Device ID and control key"
+          "access_data": "Text from the Wisen app",
+          "ctrl_key": "Control key"
         },
         "data_description": {
           "host": "Give the hood a fixed address in your router.",
-          "access_data": "Paste the whole text that the Wisen app copies. Or enter the device ID (starts with ESP_) and the control key, one per line. Treat the key like a password. Leave empty to keep the stored key."
+          "access_data": "Paste the whole text that the app copies, or enter only the key below. Leave both empty to keep the stored key.",
+          "ctrl_key": "Only without the text above. Treat it like a password."
         }
       },
       "reauth_confirm": {
         "title": "Enter a new key",
         "description": "The hood rejected the stored control key. You find the device ID and the control key in the Wisen app for Android: open the menu on the left, choose Management, select your hood and tap the picture of the device at the top five times. Then tap the message that pops up, this copies the text.",
         "data": {
-          "access_data": "Device ID and control key"
+          "access_data": "Text from the Wisen app",
+          "ctrl_key": "Control key"
         },
         "data_description": {
-          "access_data": "Paste the whole text that the Wisen app copies. Or enter the device ID (starts with ESP_) and the control key, one per line. Treat the key like a password."
+          "access_data": "Paste the whole text that the app copies, or enter only the key below.",
+          "ctrl_key": "Only without the text above. Treat it like a password."
         }
       }
     },
     "error": {
       "cannot_connect": "The hood does not answer. Check the IP address.",
       "invalid_auth": "The hood rejected the device ID or the control key.",
-      "invalid_access_data": "No device ID and control key found. The device ID starts with ESP_, the key follows it.",
-      "wrong_device": "These details belong to a different hood. Add it as a new device instead."
+      "invalid_access_data": "No device ID and control key found in the text. The device ID starts with ESP_, the key follows it.",
+      "wrong_device": "These details belong to a different hood. Add it as a new device instead.",
+      "missing_access_data": "Paste the text from the Wisen app or enter the values yourself."
     },
     "abort": {
       "already_configured": "This hood is already set up.",

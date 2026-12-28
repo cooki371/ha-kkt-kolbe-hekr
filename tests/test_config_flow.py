@@ -27,6 +27,10 @@ async def test_user(hass, hood) -> None:
         flow["flow_id"], {**form(), "access_data": "secret"}
     )
     assert result["errors"] == {"access_data": "invalid_access_data"}
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {"host": "127.0.0.1", "device_id": "ESP_TEST"}
+    )
+    assert result["errors"] == {"base": "missing_access_data"}
     hood.online = False
     result = await hass.config_entries.flow.async_configure(flow["flow_id"], form())
     assert result["errors"] == {"base": "cannot_connect"}
@@ -41,6 +45,17 @@ async def test_user(hass, hood) -> None:
     flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     result = await hass.config_entries.flow.async_configure(flow["flow_id"], form())
     assert result["reason"] == "already_configured"
+
+
+async def test_user_separate_fields(hass, hood) -> None:
+    """Enter the device ID and the key by hand."""
+    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {**DATA, "ctrl_key": " secret "}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == DATA
+    await hass.async_block_till_done()
 
 
 @pytest.mark.parametrize("start", ["start_reconfigure_flow", "start_reauth_flow"])
@@ -62,6 +77,19 @@ async def test_update(hass, hood, entry, start) -> None:
     ):
         assert (await send(text))["errors"] == errors
     assert (await send(WISEN.format("secret")))["reason"].endswith("_successful")
+    await hass.async_block_till_done()
+    assert entry.data == DATA
+
+
+async def test_reauth_key_only(hass, hood, entry) -> None:
+    """Enter only the new key; an empty form is refused."""
+    flow = await entry.start_reauth_flow(hass)
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], {})
+    assert result["errors"] == {"base": "missing_access_data"}
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {"ctrl_key": "secret"}
+    )
+    assert result["reason"] == "reauth_successful"
     await hass.async_block_till_done()
     assert entry.data == DATA
 

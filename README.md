@@ -44,7 +44,7 @@ You need the Wisen app on **Android**, with the hood already paired. According t
 
 5. Paste the whole text during the setup in Home Assistant. The integration picks out the device ID (first line) and the control key (second line) and ignores the rest.
 
-If copying does not work, type the first two lines by hand.
+If copying does not work, enter the device ID and the control key in their own fields.
 
 Treat the control key like a password: anyone in your network who has it can control the hood. Never post it in an issue.
 
