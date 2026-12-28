@@ -1,10 +1,10 @@
 # KKT Kolbe Hekr for Home Assistant
 
-<img src="custom_components/kkt_kolbe_hekr/brand/icon.png" alt="Icon of a range hood" width="96">
+<img src="custom_components/kkt_kolbe_hekr/brand/icon.png" alt="KKT Kolbe logo" width="96">
 
 Controls KKT Kolbe range hoods with a Hekr module over the local network, without a cloud. These are the hoods that use the **Wisen** app. Newer hoods with a Tuya module (Smart Life app) are not supported.
 
-> **Beta.** Tested with a single hood so far. Not affiliated with KKT Kolbe or Hekr.
+> **Beta.** Tested with a single hood so far. Not affiliated with KKT Kolbe or Hekr. The KKT Kolbe logo is a trademark of its owner and is not covered by the license of this repository.
 
 ## What you get
 
