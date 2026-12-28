@@ -52,10 +52,14 @@ Do not reset the hood and do not delete it from the Wisen app, you may not be ab
 
 ## Installation
 
-1. In Home Assistant open **Settings > Marketplace**, choose **Add from link** and enter the address of this repository.
+[![Open this repository in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=cooki371&repository=ha-kkt-kolbe-hekr&category=integration)
+
+1. Use the button above (Home Assistant 2026.11 or newer). Or open **Settings > Marketplace**, choose **Add from link** and enter the address of this repository.
 2. Install **KKT Kolbe Hekr**. If Home Assistant asks for a restart, restart it.
 3. Open **Settings > Devices & services > Add integration** and search for **KKT Kolbe Hekr**.
 4. Enter the IP address of the hood and paste the text from the Wisen app.
+
+[![Add the integration to your Home Assistant.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kkt_kolbe_hekr)
 
 ## Colours
 

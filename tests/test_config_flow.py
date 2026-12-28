@@ -96,13 +96,14 @@ async def test_reauth_key_only(hass, hood, entry) -> None:
 
 async def test_reconfigure_address_only(hass, hood, entry) -> None:
     """Keep the stored key when only the address changes."""
+    hass.config_entries.async_update_entry(entry, data={**DATA, "host": "192.0.2.1"})
     flow = await entry.start_reconfigure_flow(hass)
     result = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {"host": "localhost"}
+        flow["flow_id"], {"host": DATA["host"]}
     )
     assert result["reason"] == "reconfigure_successful"
     await hass.async_block_till_done()
-    assert entry.data == {**DATA, "host": "localhost"}
+    assert entry.data == DATA
 
 
 async def test_rejected_key_starts_reauth(hass, hood, entry) -> None:
