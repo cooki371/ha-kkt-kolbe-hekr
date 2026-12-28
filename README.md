@@ -4,7 +4,7 @@
 
 Controls KKT Kolbe range hoods with a Hekr module over the local network, without a cloud. These are the hoods that use the **Wisen** app. Newer hoods with a Tuya module (Smart Life app) are not supported.
 
-> **Beta.** Tested with a single hood so far. Not affiliated with KKT Kolbe or Hekr. The KKT Kolbe logo is a trademark of its owner and is not covered by the license of this repository.
+> **Early release.** Tested with a single hood so far. Not affiliated with KKT Kolbe or Hekr. The KKT Kolbe logo is a trademark of its owner and is not covered by the license of this repository.
 
 ## What you get
 
@@ -34,7 +34,7 @@ Do not reset the hood and do not delete it from the Wisen app, you may not be ab
 ## Installation
 
 1. In Home Assistant open **Settings > Marketplace**, choose **Add from link** and enter the address of this repository.
-2. Install **KKT Kolbe Hekr** and restart Home Assistant. For a beta, turn on pre-releases for the repository.
+2. Install **KKT Kolbe Hekr**. If Home Assistant asks for a restart, restart it.
 3. Open **Settings > Devices & services > Add integration** and search for **KKT Kolbe Hekr**.
 
 ## Colours
