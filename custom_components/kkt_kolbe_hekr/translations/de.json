@@ -6,11 +6,15 @@
         "description": "Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Tippe dann auf die Meldung, die erscheint, damit wird der Text kopiert.",
         "data": {
           "host": "IP-Adresse",
-          "access_data": "Geräte-ID und Steuerschlüssel"
+          "access_data": "Text aus der Wisen-App",
+          "device_id": "Geräte-ID",
+          "ctrl_key": "Steuerschlüssel"
         },
         "data_description": {
           "host": "Vergib der Haube im Router eine feste Adresse.",
-          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Oder gib die Geräte-ID (beginnt mit ESP_) und den Steuerschlüssel (ctrlKey) untereinander ein. Behandle den Schlüssel wie ein Passwort."
+          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Behandle ihn wie ein Passwort.",
+          "device_id": "Nur nötig, wenn du oben keinen Text einfügst. Sie beginnt mit ESP_.",
+          "ctrl_key": "Nur nötig, wenn du oben keinen Text einfügst. Heißt auch ctrlKey."
         }
       },
       "reconfigure": {
@@ -18,21 +22,25 @@
         "description": "Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Tippe dann auf die Meldung, die erscheint, damit wird der Text kopiert.",
         "data": {
           "host": "IP-Adresse",
-          "access_data": "Geräte-ID und Steuerschlüssel"
+          "access_data": "Text aus der Wisen-App",
+          "ctrl_key": "Steuerschlüssel"
         },
         "data_description": {
           "host": "Vergib der Haube im Router eine feste Adresse.",
-          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Oder gib die Geräte-ID (beginnt mit ESP_) und den Steuerschlüssel (ctrlKey) untereinander ein. Behandle den Schlüssel wie ein Passwort. Leer lassen, um den gespeicherten Schlüssel zu behalten."
+          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Behandle ihn wie ein Passwort. Lass dieses Feld und den Steuerschlüssel leer, um den gespeicherten Schlüssel zu behalten.",
+          "ctrl_key": "Nur nötig, wenn du oben keinen Text einfügst. Heißt auch ctrlKey."
         }
       },
       "reauth_confirm": {
         "title": "Neuen Schlüssel eingeben",
         "description": "Die Haube hat den gespeicherten Schlüssel abgelehnt. Geräte-ID und Steuerschlüssel findest du in der Wisen-App für Android: Öffne links das Menü, wähle die Verwaltung (Management) und dort deine Haube und tippe fünfmal auf das Gerätebild oben. Tippe dann auf die Meldung, die erscheint, damit wird der Text kopiert.",
         "data": {
-          "access_data": "Geräte-ID und Steuerschlüssel"
+          "access_data": "Text aus der Wisen-App",
+          "ctrl_key": "Steuerschlüssel"
         },
         "data_description": {
-          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Oder gib die Geräte-ID (beginnt mit ESP_) und den Steuerschlüssel (ctrlKey) untereinander ein. Behandle den Schlüssel wie ein Passwort."
+          "access_data": "Füge den ganzen Text ein, den die Wisen-App kopiert. Behandle ihn wie ein Passwort.",
+          "ctrl_key": "Nur nötig, wenn du oben keinen Text einfügst. Heißt auch ctrlKey."
         }
       }
     },
@@ -40,7 +48,9 @@
       "cannot_connect": "Die Haube antwortet nicht. Prüfe die IP-Adresse.",
       "invalid_auth": "Die Haube hat die Geräte-ID oder den Schlüssel abgelehnt.",
       "invalid_access_data": "Keine Geräte-ID mit Steuerschlüssel gefunden. Die Geräte-ID beginnt mit ESP_, danach folgt der Schlüssel.",
-      "wrong_device": "Diese Daten gehören zu einer anderen Haube. Füge sie als neues Gerät hinzu."
+      "wrong_device": "Diese Daten gehören zu einer anderen Haube. Füge sie als neues Gerät hinzu.",
+      "missing_access_data": "Füge den Text aus der Wisen-App ein oder gib Geräte-ID und Steuerschlüssel ein.",
+      "missing_key": "Füge den Text aus der Wisen-App ein oder gib den Steuerschlüssel ein."
     },
     "abort": {
       "already_configured": "Diese Haube ist schon eingerichtet.",

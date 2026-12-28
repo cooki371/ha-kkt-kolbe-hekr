@@ -10,7 +10,11 @@ import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST
-from homeassistant.helpers.selector import TextSelector, TextSelectorConfig
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .const import CONF_CTRL_KEY, CONF_DEVICE_ID, DOMAIN
 from .hekr import HekrAuthError, HekrError, HekrHood
@@ -18,28 +22,41 @@ from .hekr import HekrAuthError, HekrError, HekrHood
 CONF_ACCESS_DATA = "access_data"
 
 TEXT_SELECTOR = TextSelector(TextSelectorConfig(multiline=True))
+KEY_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 USER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): str,
-        vol.Required(CONF_ACCESS_DATA): TEXT_SELECTOR,
+        vol.Optional(CONF_ACCESS_DATA): TEXT_SELECTOR,
+        vol.Optional(CONF_DEVICE_ID): str,
+        vol.Optional(CONF_CTRL_KEY): KEY_SELECTOR,
     }
 )
 RECONFIGURE_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): str,
         vol.Optional(CONF_ACCESS_DATA): TEXT_SELECTOR,
+        vol.Optional(CONF_CTRL_KEY): KEY_SELECTOR,
     }
 )
-REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_ACCESS_DATA): TEXT_SELECTOR})
+REAUTH_SCHEMA = vol.Schema(
+    {
+        vol.Optional(CONF_ACCESS_DATA): TEXT_SELECTOR,
+        vol.Optional(CONF_CTRL_KEY): KEY_SELECTOR,
+    }
+)
 
 
 def _parse(user_input: Mapping[str, str]) -> dict[str, str] | None:
     """Return the entry data of a form, None if the pasted text is not usable.
 
     The Wisen app copies the device ID, the control key and server details as
-    one text. Only the first two are needed.
+    one text. Only the first two are needed. The text wins over the single fields.
     """
-    data = {}
+    data = {
+        key: value
+        for key in (CONF_DEVICE_ID, CONF_CTRL_KEY)
+        if (value := user_input.get(key, "").strip())
+    }
     if CONF_HOST in user_input:
         data[CONF_HOST] = user_input[CONF_HOST].strip()
     if text := user_input.get(CONF_ACCESS_DATA, "").strip():
@@ -74,14 +91,17 @@ class HoodConfigFlow(ConfigFlow, domain=DOMAIN):
         """Ask for the address and the access data."""
         errors: dict[str, str] = {}
         if user_input is not None:
-            if data := _parse(user_input):
+            data = _parse(user_input)
+            if data is None:
+                errors[CONF_ACCESS_DATA] = "invalid_access_data"
+            elif CONF_DEVICE_ID not in data or CONF_CTRL_KEY not in data:
+                errors["base"] = "missing_access_data"
+            else:
                 await self.async_set_unique_id(data[CONF_DEVICE_ID])
                 self._abort_if_unique_id_configured()
                 errors = await _async_check(data)
                 if not errors:
                     return self.async_create_entry(title="KKT Kolbe", data=data)
-            else:
-                errors[CONF_ACCESS_DATA] = "invalid_access_data"
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input),
@@ -124,6 +144,8 @@ class HoodConfigFlow(ConfigFlow, domain=DOMAIN):
             data = _parse(user_input)
             if data is None:
                 errors[CONF_ACCESS_DATA] = "invalid_access_data"
+            elif step_id == "reauth_confirm" and CONF_CTRL_KEY not in data:
+                errors["base"] = "missing_key"
             elif data.get(CONF_DEVICE_ID, entry.unique_id) != entry.unique_id:
                 errors[CONF_ACCESS_DATA] = "wrong_device"
             else:

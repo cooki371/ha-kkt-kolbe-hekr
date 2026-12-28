@@ -68,13 +68,57 @@ async def test_update(hass, hood, entry, start) -> None:
 
 async def test_reconfigure_address_only(hass, hood, entry) -> None:
     """Keep the stored key when only the address changes."""
+    hass.config_entries.async_update_entry(entry, data={**DATA, "host": "192.0.2.1"})
     flow = await entry.start_reconfigure_flow(hass)
     result = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {"host": "localhost"}
+        flow["flow_id"], {"host": DATA["host"]}
     )
     assert result["reason"] == "reconfigure_successful"
     await hass.async_block_till_done()
-    assert entry.data == {**DATA, "host": "localhost"}
+    assert entry.data == DATA
+
+
+async def test_user_single_fields(hass, hood) -> None:
+    """Enter the ID and the key by hand, both are needed."""
+    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    for missing in ("device_id", "ctrl_key"):
+        result = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {key: DATA[key] for key in DATA if key != missing}
+        )
+        assert result["errors"] == {"base": "missing_access_data"}
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {**DATA, "ctrl_key": " secret "}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == DATA
+    await hass.async_block_till_done()
+
+
+async def test_text_wins(hass, hood) -> None:
+    """The pasted text is used when the single fields are filled as well."""
+    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {**form(), "device_id": "ESP_OTHER", "ctrl_key": "wrong"}
+    )
+    assert result["data"] == DATA
+    await hass.async_block_till_done()
+
+
+@pytest.mark.parametrize("start", ["start_reconfigure_flow", "start_reauth_flow"])
+async def test_update_key_field(hass, hood, entry, start) -> None:
+    """Enter only a new key by hand."""
+    hass.config_entries.async_update_entry(entry, data={**DATA, "ctrl_key": "old"})
+    flow = await getattr(entry, start)(hass)
+    data = {"ctrl_key": "secret"}
+    if start == "start_reconfigure_flow":
+        data["host"] = DATA["host"]
+    else:
+        result = await hass.config_entries.flow.async_configure(flow["flow_id"], {})
+        assert result["errors"] == {"base": "missing_key"}
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], data)
+    assert result["reason"].endswith("_successful")
+    await hass.async_block_till_done()
+    assert entry.data == DATA
 
 
 async def test_rejected_key_starts_reauth(hass, hood, entry) -> None:

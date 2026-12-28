@@ -44,7 +44,7 @@ You need the Wisen app on **Android**, with the hood already paired. According t
 
 5. Paste the whole text during the setup in Home Assistant. The integration picks out the device ID (first line) and the control key (second line) and ignores the rest.
 
-If copying does not work, type the first two lines by hand.
+If copying does not work, enter the device ID and the control key in their own fields instead.
 
 Treat the control key like a password: anyone in your network who has it can control the hood. Never post it in an issue.
 
@@ -55,7 +55,7 @@ Do not reset the hood and do not delete it from the Wisen app, you may not be ab
 1. In Home Assistant open **Settings > Marketplace**, choose **Add from link** and enter the address of this repository.
 2. Install **KKT Kolbe Hekr**. If Home Assistant asks for a restart, restart it.
 3. Open **Settings > Devices & services > Add integration** and search for **KKT Kolbe Hekr**.
-4. Enter the IP address of the hood and paste the text from the Wisen app.
+4. Enter the IP address of the hood and paste the text from the Wisen app, or fill in the device ID and the control key.
 
 ## Colours
 
