@@ -60,3 +60,9 @@ Do not reset the hood and do not delete it from the Wisen app, you may not be ab
 ## Colours
 
 Green and blue of the light strip are much brighter than red. The integration corrects this with factors that were matched by eye on one hood. If white looks wrong on yours, please open an issue with your model.
+
+## Beta versions and contributions
+
+New features and support for further hoods are published as a pre-release first. You only get these if you turn on **Include pre-releases** in the menu of this repository in the Marketplace. They become a normal release after a test on a real hood.
+
+Pull requests are welcome. Please keep the behaviour of hoods that already work, and add a test with the simulated hood in `tests/`.
