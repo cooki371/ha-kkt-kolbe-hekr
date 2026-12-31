@@ -9,7 +9,7 @@ from .const import CONF_CTRL_KEY, CONF_DEVICE_ID
 from .coordinator import HoodConfigEntry, HoodCoordinator
 from .hekr import HekrHood
 
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.FAN, Platform.LIGHT]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.FAN, Platform.LIGHT]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: HoodConfigEntry) -> bool:
