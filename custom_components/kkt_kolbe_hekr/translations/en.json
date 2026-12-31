@@ -78,6 +78,11 @@
       "filter_warning": {
         "name": "Clean filter"
       }
+    },
+    "button": {
+      "filter_reset": {
+        "name": "Reset filter warning"
+      }
     }
   },
   "exceptions": {

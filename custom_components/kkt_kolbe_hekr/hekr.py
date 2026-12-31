@@ -22,6 +22,7 @@ CMD_QUERY = 0x00
 CMD_POWER = 0x02
 CMD_LIGHT = 0x03
 CMD_SPEED = 0x04
+CMD_FILTER = 0x06  # Clears the filter warning, only has an effect while it is on
 CMD_COLOR = 0x07
 
 COLOR_OFF = 0x00
@@ -154,6 +155,12 @@ class HekrHood:
         """Switch the coloured light off, the hood keeps the colour."""
         return await self._command(
             bytes([CMD_COLOR, COLOR_OFF, *rgb]), lambda state: not state.color_on
+        )
+
+    async def reset_filter(self) -> HoodState:
+        """Reset the filter warning."""
+        return await self._command(
+            bytes([CMD_FILTER, 0]), lambda state: not state.filter_warning
         )
 
     async def _command(

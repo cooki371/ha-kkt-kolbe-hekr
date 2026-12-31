@@ -119,11 +119,11 @@ async def test_fan_as_light(hass, hood, entry) -> None:
 
 
 async def test_filter(hass, hood, entry) -> None:
-    """The warning goes away after a reset at the hood."""
+    """The warning and its reset."""
     warning = "binary_sensor.hood_clean_filter"
     assert hass.states.get(warning).state == "on"
-    hood.frame[10] = 0
-    await poll(hass)
+    await call(hass, "press", "button.hood_reset_filter_warning")
+    assert hood.commands[-1] == "0600"
     assert hass.states.get(warning).state == "off"
 
 
