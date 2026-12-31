@@ -14,7 +14,6 @@ Controls KKT Kolbe range hoods with a Hekr module over the local network, withou
 | Light | White light, on and off |
 | Ambient light | Colour and brightness |
 | Clean filter | On when the hood asks for a filter cleaning |
-| Reset filter warning | Button, not tested on a real hood yet |
 | Fan as light | Disabled by default, see below |
 
 Changes made at the hood itself arrive within a few seconds.

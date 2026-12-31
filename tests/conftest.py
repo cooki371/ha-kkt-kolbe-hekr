@@ -60,8 +60,6 @@ class FakeHood(asyncio.DatagramProtocol):
                 frame[6] = command[1]
             case 4:
                 frame[7] = command[1]
-            case 6:
-                frame[10] = 0
             case 7:
                 frame[15] = int(command[1] == 2)
                 frame[11:14] = command[2:5]

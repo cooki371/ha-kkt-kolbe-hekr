@@ -78,11 +78,6 @@
       "filter_warning": {
         "name": "Filter reinigen"
       }
-    },
-    "button": {
-      "filter_reset": {
-        "name": "Filterwarnung zurücksetzen"
-      }
     }
   },
   "exceptions": {

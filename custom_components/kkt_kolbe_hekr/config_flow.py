@@ -91,6 +91,8 @@ class HoodConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors[CONF_ACCESS_DATA] = "invalid_access_data"
             elif CONF_DEVICE_ID not in data or CONF_CTRL_KEY not in data:
                 errors["base"] = "missing_access_data"
+            elif CONF_HOST not in data:
+                errors[CONF_HOST] = "cannot_connect"
             else:
                 await self.async_set_unique_id(data[CONF_DEVICE_ID])
                 self._abort_if_unique_id_configured()
