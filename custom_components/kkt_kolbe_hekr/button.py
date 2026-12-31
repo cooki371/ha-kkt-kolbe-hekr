@@ -1,4 +1,4 @@
-"""Button to reset the filter warning."""
+"""Buttons to reset the filter warning and to set the clock."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ async def async_setup_entry(
     entry: HoodConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up the button."""
+    """Set up the buttons."""
     async_add_entities(
         [
             HoodFilterReset(
@@ -28,7 +28,15 @@ async def async_setup_entry(
                     translation_key="filter_reset",
                     entity_category=EntityCategory.CONFIG,
                 ),
-            )
+            ),
+            HoodSetClock(
+                entry.runtime_data,
+                ButtonEntityDescription(
+                    key="set_clock",
+                    translation_key="set_clock",
+                    entity_category=EntityCategory.CONFIG,
+                ),
+            ),
         ]
     )
 
@@ -39,3 +47,11 @@ class HoodFilterReset(HoodEntity, ButtonEntity):
     async def async_press(self) -> None:
         """Reset the warning."""
         await self.coordinator.async_send(self.coordinator.hood.reset_filter())
+
+
+class HoodSetClock(HoodEntity, ButtonEntity):
+    """Set the clock on the panel."""
+
+    async def async_press(self) -> None:
+        """Set the clock to the time of Home Assistant."""
+        await self.coordinator.async_set_clock()

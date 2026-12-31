@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import time
 import json
 import logging
 from typing import Any
@@ -24,6 +25,7 @@ CMD_LIGHT = 0x03
 CMD_SPEED = 0x04
 CMD_FILTER = 0x06  # Clears the filter warning, only has an effect while it is on
 CMD_COLOR = 0x07
+CMD_CLOCK = 0x08
 
 COLOR_OFF = 0x00
 COLOR_ON = 0x02
@@ -162,6 +164,17 @@ class HekrHood:
         return await self._command(
             bytes([CMD_FILTER, 0]), lambda state: not state.filter_warning
         )
+
+    async def set_clock(self, now: time) -> HoodState:
+        """Set the clock on the panel.
+
+        The hood never reports its clock, so the effect cannot be checked. It
+        beeps for each command, so there is no repeat.
+        """
+        async with self._lock:
+            await self._connect()
+            command = bytes([CMD_CLOCK, now.hour, now.minute, now.second])
+            return await self._send(command) or await self._query()
 
     async def _command(
         self, command: bytes, done: Callable[[HoodState], bool]

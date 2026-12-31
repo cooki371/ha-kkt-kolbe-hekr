@@ -82,6 +82,14 @@
     "button": {
       "filter_reset": {
         "name": "Reset filter warning"
+      },
+      "set_clock": {
+        "name": "Set clock"
+      }
+    },
+    "switch": {
+      "auto_clock": {
+        "name": "Set clock automatically"
       }
     }
   },

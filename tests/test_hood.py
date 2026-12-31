@@ -1,17 +1,27 @@
 """Test the entities against the simulated hood."""
 
-from datetime import timedelta
+from datetime import datetime, timedelta
+from unittest.mock import patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import async_fire_time_changed
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    async_fire_time_changed,
+    mock_restore_cache,
+)
 
 from custom_components.kkt_kolbe_hekr.color import from_hood, to_hood
+from custom_components.kkt_kolbe_hekr.const import DOMAIN
 from custom_components.kkt_kolbe_hekr.hekr import HoodState, build_frame
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.core import State
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 
+from .conftest import DATA
+
+COORDINATOR = "custom_components.kkt_kolbe_hekr.coordinator"
 FAN = "fan.hood_fan"
 LIGHT = "light.hood_light"
 AMBIENT = "light.hood_ambient_light"
@@ -125,6 +135,56 @@ async def test_filter(hass, hood, entry) -> None:
     await call(hass, "press", "button.hood_reset_filter_warning")
     assert hood.commands[-1] == "0600"
     assert hass.states.get(warning).state == "off"
+
+
+async def test_set_clock(hass, hood, entry) -> None:
+    """The button sends the local time once, as the hood beeps each time."""
+    now = datetime(2026, 12, 31, 15, 13, 23)
+    with patch(f"{COORDINATOR}.dt_util.now", return_value=now):
+        await call(hass, "press", "button.hood_set_clock")
+    assert hood.commands == ["080F0D17"]
+    assert hass.states.get(LIGHT).state == "off"
+    hood.online = False
+    with pytest.raises(HomeAssistantError):
+        await call(hass, "press", "button.hood_set_clock")
+
+
+async def test_auto_clock(hass, hood, entry) -> None:
+    """Off by default, sets the clock every night at four when it is on."""
+    switch = "switch.hood_set_clock_automatically"
+
+    async def night(days: int) -> None:
+        at = dt_util.start_of_local_day() + timedelta(days=days, hours=4)
+        async_fire_time_changed(hass, at)
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert hass.states.get(switch).state == "off"
+    await night(1)
+    assert hood.commands == []
+
+    await call(hass, "turn_on", switch)
+    assert hass.states.get(switch).state == "on"
+    assert len(hood.commands) == 1
+    await night(2)
+    assert len(hood.commands) == 2
+
+    await call(hass, "turn_off", switch)
+    await night(3)
+    assert len(hood.commands) == 2
+
+
+async def test_auto_clock_restored(hass, hood) -> None:
+    """The switch is still on after a restart."""
+    switch = "switch.hood_set_clock_automatically"
+    mock_restore_cache(hass, [State(switch, "on")])
+    entry = MockConfigEntry(
+        domain=DOMAIN, title="Hood", data=DATA, unique_id=DATA["device_id"]
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get(switch).state == "on"
+    assert hood.commands == []
 
 
 async def test_panel(hass, hood, entry) -> None:

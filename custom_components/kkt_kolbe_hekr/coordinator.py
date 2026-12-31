@@ -9,6 +9,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN, SCAN_INTERVAL
 from .hekr import HekrAuthError, HekrError, HekrHood, HoodState
@@ -48,6 +49,10 @@ class HoodCoordinator(DataUpdateCoordinator[HoodState]):
             raise UpdateFailed(
                 translation_domain=DOMAIN, translation_key="cannot_connect"
             ) from err
+
+    async def async_set_clock(self) -> None:
+        """Set the clock of the hood to the time of Home Assistant."""
+        await self.async_send(self.hood.set_clock(dt_util.now().time()))
 
     async def async_send(self, command: Awaitable[HoodState]) -> None:
         """Run a command and publish the state that the hood reports."""

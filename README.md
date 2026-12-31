@@ -15,6 +15,8 @@ Controls KKT Kolbe range hoods with a Hekr module over the local network, withou
 | Ambient light | Colour and brightness |
 | Clean filter | On when the hood asks for a filter cleaning |
 | Reset filter warning | Button, press it after you have cleaned the filter |
+| Set clock | Button, sets the clock on the panel to the time of Home Assistant |
+| Set clock automatically | Switch, off by default. Sets the clock every night at 4:00, the hood beeps once |
 | Fan as light | Disabled by default, see below |
 
 Changes made at the hood itself arrive within a few seconds.

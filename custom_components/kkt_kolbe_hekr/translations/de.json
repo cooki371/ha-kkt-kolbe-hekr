@@ -82,6 +82,14 @@
     "button": {
       "filter_reset": {
         "name": "Filterwarnung zurücksetzen"
+      },
+      "set_clock": {
+        "name": "Uhr stellen"
+      }
+    },
+    "switch": {
+      "auto_clock": {
+        "name": "Uhr automatisch stellen"
       }
     }
   },
