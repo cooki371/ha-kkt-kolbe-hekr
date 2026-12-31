@@ -106,6 +106,15 @@ async def test_reconfigure_address_only(hass, hood, entry) -> None:
     assert entry.data == DATA
 
 
+async def test_blank_address(hass, hood) -> None:
+    """An address of only spaces is refused in the form."""
+    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {**form(), "host": "  "}
+    )
+    assert result["errors"] == {"host": "cannot_connect"}
+
+
 async def test_rejected_key_starts_reauth(hass, hood, entry) -> None:
     """A key that no longer works asks for a new one."""
     hass.config_entries.async_update_entry(entry, data={**DATA, "ctrl_key": "old"})
